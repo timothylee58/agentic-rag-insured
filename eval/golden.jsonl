@@ -1,0 +1,26 @@
+{"question": "What are the four data classification levels?", "expected": "01-data-classification#classification-levels", "answer_contains": "Restricted"}
+{"question": "Which encryption standard is required for confidential data at rest?", "expected": "01-data-classification#handling-rules", "answer_contains": "AES-256"}
+{"question": "How long do we keep client project data after a contract ends?", "expected": "01-data-classification#retention", "answer_contains": "seven years"}
+{"question": "When are rejected job applicants' records deleted?", "expected": "01-data-classification#retention", "answer_contains": "12 months"}
+{"question": "Who reviews access to restricted data and how often?", "expected": "01-data-classification#ownership", "answer_contains": "quarter"}
+{"question": "Which AI assistant can I use with confidential data?", "expected": "02-acceptable-ai-use#approved-tools", "answer_contains": "NorthGPT"}
+{"question": "Can I put client source code into an external chatbot?", "expected": "02-acceptable-ai-use#prohibited-uses", "answer_contains": "source code"}
+{"question": "Do clients need to be told when a deliverable used AI?", "expected": "02-acceptable-ai-use#review-and-disclosure", "answer_contains": "disclosed"}
+{"question": "How do I ask for approval to use a new AI tool?", "expected": "02-acceptable-ai-use#requesting-a-new-tool", "answer_contains": "AI Governance Committee"}
+{"question": "I clicked a phishing link. Who do I tell and how quickly?", "expected": "03-incident-response#reporting", "answer_contains": "4040"}
+{"question": "What is a SEV2 incident?", "expected": "03-incident-response#severity-levels", "answer_contains": "Confidential"}
+{"question": "When is the CEO informed about a major breach?", "expected": "03-incident-response#severity-levels", "answer_contains": "2 hours"}
+{"question": "How long does the company take to decide whether to notify the data protection regulator?", "expected": "03-incident-response#notification", "answer_contains": "72 hours"}
+{"question": "When must a blameless post-incident review happen?", "expected": "03-incident-response#post-incident-review", "answer_contains": "10 working days"}
+{"question": "How many days a week can I work from home?", "expected": "04-remote-work-and-devices#working-arrangements", "answer_contains": "three days"}
+{"question": "Can I use my personal phone for work email?", "expected": "04-remote-work-and-devices#company-devices", "answer_contains": "management profile"}
+{"question": "Is it okay to use cafe Wi-Fi for work?", "expected": "04-remote-work-and-devices#network-security", "answer_contains": "VPN"}
+{"question": "What should I do if my work laptop is stolen?", "expected": "04-remote-work-and-devices#lost-or-stolen-devices", "answer_contains": "one hour"}
+{"question": "How much can I claim to set up my home office?", "expected": "04-remote-work-and-devices#equipment-allowance", "answer_contains": "RM 800"}
+{"question": "How many unused leave days roll over to next year?", "expected": "05-leave-policy#annual-leave", "answer_contains": "5 unused days"}
+{"question": "Do I need an MC when I take a sick day?", "expected": "05-leave-policy#medical-leave", "answer_contains": "medical certificate"}
+{"question": "How much notice is needed before taking annual leave?", "expected": "05-leave-policy#applying-for-leave", "answer_contains": "3 working days"}
+{"question": "How long is paternity leave?", "expected": "05-leave-policy#other-leave", "answer_contains": "7 days"}
+{"question": "What is the daily meal allowance on an overseas trip?", "expected": "06-expense-claims#limits", "answer_contains": "RM 150"}
+{"question": "Who needs to approve an expense claim of RM 2,000?", "expected": "06-expense-claims#approval", "answer_contains": "Finance Manager"}
+{"question": "When will my approved claim be paid?", "expected": "06-expense-claims#reimbursement", "answer_contains": "salary"}
