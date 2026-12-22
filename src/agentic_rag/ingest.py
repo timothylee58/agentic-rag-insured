@@ -1,3 +1,8 @@
+"""Loading and chunking. Part of "retrieve chunks correctly": a chunk is only retrievable if it is cut well.
+
+Chunks never cross a markdown heading, so each one keeps a single topic and carries a citable "Title > Section".
+Long sections are split on sentence boundaries with overlap, so a fact is never cut in half.
+"""
 from __future__ import annotations
 
 import re

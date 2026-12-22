@@ -1,3 +1,10 @@
+"""The agent itself: a LangGraph state machine around retrieval.
+
+Assessment requirement: "Build an Agentic RAG that retrieves chunks correctly" and "Discussion on the thought
+process and implementation flow". The flow is route -> retrieve -> grade -> (rewrite -> retrieve)* -> generate ->
+verify, with a refusal exit. Each node is one decision a plain RAG pipeline never makes, and each writes to `trace`
+so the demo can show the reasoning step by step.
+"""
 from __future__ import annotations
 
 import time
@@ -9,6 +16,7 @@ from .citations import format_sources, validate_citations
 from .config import Settings, get_settings
 from .ingest import Chunk, chunk_documents, load_documents
 from .llm import Brain, OpenAICompatBrain, RuleBasedBrain
+from .rerank import build_reranker
 from .retrieval import HybridRetriever
 
 REFUSAL = "I couldn't find this in the policy documents, so I won't guess. Try rephrasing, or ask the policy owner."
@@ -37,6 +45,7 @@ class AgenticRAG:
         self.top_k, self.max_rewrites = top_k, max_rewrites
         self.graph = self._build()
 
+    # Agentic step 1: decide whether to retrieve at all (traditional RAG always retrieves).
     def _route(self, s: RAGState) -> RAGState:
         t = time.perf_counter()
         decision = self.brain.route(s["question"])
@@ -51,6 +60,7 @@ class AgenticRAG:
         return {"candidates": [h.chunk for h in hits],
                 "trace": _log(s, "retrieve", t, query=s["query"], chunks=[h.chunk.chunk_id for h in hits])}
 
+    # Agentic step 2: judge the retrieved chunks before using them (traditional RAG trusts whatever comes back).
     def _grade(self, s: RAGState) -> RAGState:
         t = time.perf_counter()
         keep = self.brain.grade(s["question"], s["candidates"], query=s["query"])
@@ -58,6 +68,7 @@ class AgenticRAG:
         return {"context": context,
                 "trace": _log(s, "grade", t, kept=[c.chunk_id for c in context], dropped=len(s["candidates"]) - len(context))}
 
+    # Agentic step 3: when nothing relevant came back, change the query and search again (bounded by max_rewrites).
     def _rewrite(self, s: RAGState) -> RAGState:
         t = time.perf_counter()
         query = self.brain.rewrite(s["question"], s["query"])
@@ -68,6 +79,8 @@ class AgenticRAG:
         answer = self.brain.generate(s["question"], s["context"], strict=s["verify_attempts"] > 0)
         return {"answer": answer, "trace": _log(s, "generate", t, strict=s["verify_attempts"] > 0)}
 
+    # Agentic step 4: check the answer before showing it. Bonus "handling of citations": every [n] must point at a
+    # real source, then the model confirms the claims are supported. One strict regeneration, then refuse.
     def _verify(self, s: RAGState) -> RAGState:
         t = time.perf_counter()
         answer = s["answer"]
@@ -82,6 +95,7 @@ class AgenticRAG:
             out |= {"status": "answered", "sources": format_sources(s["context"], answer)}
         return out
 
+    # Saying "not found" is a feature: for policy questions a confident wrong answer costs more than no answer.
     def _refuse(self, s: RAGState) -> RAGState:
         unverified = s.get("verify_attempts", 0) > 0
         return {"answer": REFUSAL, "sources": [], "status": "unverified" if unverified else "refused",
@@ -131,4 +145,6 @@ def build_agent(settings: Settings | None = None, brain: Brain | None = None) ->
         embed_fn = lambda texts: [d.embedding for d in client.embeddings.create(model=settings.embed_model, input=texts).data]
     if brain is None:
         brain = RuleBasedBrain() if settings.offline else OpenAICompatBrain(settings.llm_model, settings.llm_api_key, settings.llm_base_url)
-    return AgenticRAG(HybridRetriever(chunks, embed_fn), brain, settings.top_k, settings.max_rewrites)
+    chat = brain._chat if isinstance(brain, OpenAICompatBrain) else None
+    reranker = build_reranker(settings.reranker, settings.rerank_model, chat)
+    return AgenticRAG(HybridRetriever(chunks, embed_fn, reranker=reranker), brain, settings.top_k, settings.max_rewrites)

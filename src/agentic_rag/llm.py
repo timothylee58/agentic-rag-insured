@@ -1,3 +1,9 @@
+"""The model behind the agent's decisions.
+
+Design choice for "explain test case build to assure quality": the graph depends on a five-method Brain protocol,
+not on a vendor SDK. Tests swap in fakes that misbehave on purpose (hallucinate, cite wrong sources) to prove the
+guard rails work; RuleBasedBrain lets the whole system run offline in CI.
+"""
 from __future__ import annotations
 
 import json

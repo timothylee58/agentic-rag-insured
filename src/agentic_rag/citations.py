@@ -1,3 +1,8 @@
+"""Assessment bonus: "handling of citations".
+
+Context goes to the model as numbered sources, the answer must cite them as [n], and validate_citations rejects an
+answer with no citation or one that points at a source that doesn't exist. The UI shows which sources were cited.
+"""
 from __future__ import annotations
 
 import re

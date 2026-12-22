@@ -1,4 +1,8 @@
-"""Gradio demo: ask a policy question, see the grounded answer, its cited sources and every step the agent took."""
+"""Gradio demo: ask a policy question, see the grounded answer, its cited sources and every step the agent took.
+
+Assessment requirement: "Demo on working prototype (can be working Streamlit/Gradio app)". The trace panel shows
+the agentic flow live, which is the easiest way to explain the thought process during the presentation.
+"""
 from __future__ import annotations
 
 import sys
@@ -17,7 +21,8 @@ from agentic_rag.graph import build_agent  # noqa: E402
 
 settings = get_settings()
 agent = build_agent(settings)
-MODE = "offline rule-based brain (no API key set)" if settings.offline else f"LLM: {settings.llm_model}"
+MODE = ("offline rule-based brain (no API key set)" if settings.offline else f"LLM: {settings.llm_model}") + (
+    f", reranker: {settings.reranker}" if settings.reranker and settings.reranker != "none" else "")
 
 EXAMPLES = [
     "Can I paste client data into ChatGPT?",

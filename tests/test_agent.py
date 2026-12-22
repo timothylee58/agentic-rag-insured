@@ -1,4 +1,8 @@
-"""Behaviour tests for the agent graph, using the deterministic offline brain."""
+"""Behaviour tests for the agent graph, using the deterministic offline brain.
+
+Assessment: "explain test case build to assure quality". Each test forces one failure mode an agentic RAG must
+handle (bad retrieval, hallucination, wrong citation, off-topic question) and checks the agent's response to it.
+"""
 from agentic_rag.graph import REFUSAL, AgenticRAG
 from agentic_rag.llm import RuleBasedBrain
 

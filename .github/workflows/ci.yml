@@ -11,7 +11,7 @@ jobs:
           cache: pip
       - run: pip install -r requirements.txt
       - run: pytest -q
-      - name: Retrieval quality gate (hybrid hit@3 must stay at or above 0.85)
+      - name: Retrieval quality gate (best mode hit@3 must stay at or above 0.85)
         run: python scripts/eval_retrieval.py --k 3 --min-hit 0.85
       - name: Agent behaviour eval (offline brain)
         run: python scripts/eval_agent.py

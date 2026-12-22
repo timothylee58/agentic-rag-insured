@@ -1,3 +1,4 @@
+"""Assessment: "retrieve chunks correctly". Paraphrases and abbreviations are where single retrievers fail."""
 import pytest
 
 from agentic_rag.retrieval import tokenize

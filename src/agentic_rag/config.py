@@ -18,6 +18,8 @@ class Settings:
     llm_api_key: str | None = os.getenv("LLM_API_KEY") or os.getenv("OPENAI_API_KEY")
     llm_model: str = os.getenv("LLM_MODEL", "gpt-4o-mini")
     embed_model: str | None = os.getenv("EMBED_MODEL")
+    reranker: str | None = os.getenv("RERANKER")
+    rerank_model: str | None = os.getenv("RERANK_MODEL")
 
     @property
     def offline(self) -> bool:
