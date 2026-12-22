@@ -2,7 +2,7 @@
 
 A small agentic RAG prototype: it retrieves policy chunks with hybrid search, checks whether they actually answer the question, rewrites the query when they don't, answers with numbered citations, and verifies the answer is grounded before showing it. If it can't verify, it says so instead of guessing.
 
-Built for the Cognify AI candidate assessment (Question 1).
+Built for the assessment (Question 1).
 
 > The corpus in `data/docs` is **synthetic**: internal policies for a fictional company, Northwind Analytics Sdn Bhd. Drop your own `.md`, `.txt` or `.pdf` files into that folder to use real documents.
 
